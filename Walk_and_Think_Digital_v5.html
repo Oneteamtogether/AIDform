@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Walk & Think — Leading as ONE</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  background: #f5f5f3;
+  color: #1a1a1a;
+  min-height: 100vh;
+  padding: 0 0 60px;
+}
+
+.top-bar {
+  background: #00243D;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.top-bar-title { color: white; font-size: 17px; font-weight: 500; }
+.top-bar-meta { color: rgba(255,255,255,0.6); font-size: 12px; }
+
+.container { max-width: 560px; margin: 0 auto; padding: 20px 16px; }
+
+.intro {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  background: white;
+  border-radius: 10px;
+  border-left: 3px solid #00243D;
+}
+
+.sec-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #00243D;
+  margin: 24px 0 10px;
+}
+
+.hint {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.peer-card {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.peer-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.peer-num { font-size: 13px; font-weight: 600; color: #00243D; white-space: nowrap; }
+
+input[type="text"] {
+  flex: 1;
+  border: none;
+  border-bottom: 1px solid #ccc;
+  background: transparent;
+  font-size: 15px;
+  color: #1a1a1a;
+  padding: 4px 0;
+  font-family: inherit;
+  width: 100%;
+}
+input[type="text"]:focus { outline: none; border-bottom-color: #00243D; }
+input[type="text"]::placeholder { color: #bbb; }
+
+.aid-row {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+  align-items: start;
+}
+.aid-lbl { font-size: 15px; font-weight: 600; color: #00243D; padding-top: 10px; }
+.aid-sub { font-size: 11px; color: #999; margin-top: 2px; }
+
+textarea {
+  width: 100%;
+  min-height: 64px;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 15px;
+  padding: 10px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: #fafafa;
+  color: #1a1a1a;
+  line-height: 1.5;
+}
+textarea:focus { outline: none; border-color: #00243D; background: white; }
+textarea::placeholder { color: #bbb; }
+
+.stuck {
+  font-size: 12px;
+  color: #999;
+  font-style: italic;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #f0f0f0;
+  line-height: 1.5;
+}
+
+/* Email link styled as button */
+.email-btn {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px;
+  font-size: 14px;
+  font-family: inherit;
+  font-weight: 500;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: white;
+  color: #1a1a1a;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.email-btn:hover { background: #f5f5f5; }
+.email-btn.primary { background: #00243D; color: white; border-color: #00243D; }
+.email-btn.primary:hover { background: #003355; }
+
+.divider { border: none; border-top: 1px solid #e0e0e0; margin: 28px 0; }
+
+/* TRAP — real radio inputs hidden, styled labels */
+.trap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+
+.trap-grid input[type="radio"] { display: none; }
+
+.trap-grid label {
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 12px;
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  background: white;
+}
+.trap-grid label:hover { background: #f9f9f9; }
+.trap-grid input[type="radio"]:checked + label {
+  border-color: #00243D;
+  background: #e8f4fb;
+}
+
+.trap-indicator {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #ccc;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.trap-grid input[type="radio"]:checked + label .trap-indicator {
+  border-color: #00243D;
+  background: #00243D;
+}
+
+.trap-name { font-size: 13px; font-weight: 600; color: #1a1a1a; }
+.trap-desc { font-size: 11px; color: #888; margin-top: 2px; line-height: 1.4; }
+
+.reframe {
+  font-size: 12px;
+  color: #888;
+  font-style: italic;
+  line-height: 1.6;
+  margin: 10px 0 18px;
+  padding: 10px 14px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #f0f0f0;
+}
+
+/* STRENGTHS — real checkboxes hidden, styled labels */
+.strength-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.strength-grid input[type="checkbox"] { display: none; }
+
+.strength-grid label {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 12px;
+  color: #444;
+  background: white;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.3;
+}
+.strength-grid label:hover { background: #f9f9f9; }
+.strength-grid input[type="checkbox"]:checked + label {
+  border-color: #00243D;
+  background: #e8f4fb;
+  color: #00243D;
+  font-weight: 500;
+}
+
+.str-indicator {
+  width: 13px;
+  height: 13px;
+  border: 1.5px solid #ccc;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.strength-grid input[type="checkbox"]:checked + label .str-indicator {
+  border-color: #00243D;
+  background: #00243D;
+}
+
+.self-q { margin-bottom: 14px; }
+.self-q-lbl { font-size: 14px; font-weight: 500; color: #1a1a1a; margin-bottom: 6px; }
+
+.bottom-note { text-align: center; font-size: 12px; color: #bbb; margin-top: 32px; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="top-bar-title">Walk & Think</div>
+  <div class="top-bar-meta">Leading as ONE 2.0</div>
+</div>
+
+<div class="container">
+
+  <div class="intro">
+    One appreciative observation per peer — grounded in what you genuinely noticed today. Then an honest reflection on your own patterns. Walk if you can.
+  </div>
+
+  <div class="sec-label">Noticing strengths in others</div>
+  <p class="hint">Use AID: a <strong>specific moment</strong> you observed (Action), <strong>what effect it had</strong> (Impact), and <strong>what you hope they keep doing</strong> (Do). This is not a compliment — it is a real observation.</p>
+
+  <!-- PEER 1 -->
+  <div class="peer-card">
+    <div class="peer-top">
+      <span class="peer-num">Peer 1</span>
+      <input type="text" id="p1name" placeholder="Their name" autocomplete="off" />
+    </div>
+    <div class="aid-row">
+      <div><div class="aid-lbl">A</div><div class="aid-sub">Action</div><div class="aid-sub">Specific moment</div></div>
+      <textarea id="p1a" placeholder="When you... / I noticed that you..."></textarea>
+    </div>
+    <div class="aid-row">
+      <div><div class="aid-lbl">I</div><div class="aid-sub">Impact</div><div class="aid-sub">Effect it had</div></div>
+      <textarea id="p1i" placeholder="The effect was... / I noticed..."></textarea>
+    </div>
+    <div class="aid-row">
+      <div><div class="aid-lbl">D</div><div class="aid-sub">Do</div><div class="aid-sub">Keep doing</div></div>
+      <textarea id="p1d" placeholder="I hope you keep... / I'd love to see more of..."></textarea>
+    </div>
+    <a id="btn1" href="#" class="email-btn" onclick="return openMail(1)">Send to Peer 1 ↗</a>
+  </div>
+
+  <!-- PEER 2 -->
+  <div class="peer-card">
+    <div class="peer-top">
+      <span class="peer-num">Peer 2</span>
+      <input type="text" id="p2name" placeholder="Their name" autocomplete="off" />
+    </div>
+    <div class="aid-row">
+      <div><div class="aid-lbl">A</div><div class="aid-sub">Action</div><div class="aid-sub">Specific moment</div></div>
+      <textarea id="p2a" placeholder="When you... / I noticed that you..."></textarea>
+    </div>
+    <div class="aid-row">
+      <div><div class="aid-lbl">I</div><div class="aid-sub">Impact</div><div class="aid-sub">Effect it had</div></div>
+      <textarea id="p2i" placeholder="The effect was... / I noticed..."></textarea>
+    </div>
+    <div class="aid-row">
+      <div><div class="aid-lbl">D</div><div class="aid-sub">Do</div><div class="aid-sub">Keep doing</div></div>
+      <textarea id="p2d" placeholder="I hope you keep... / I'd love to see more of..."></textarea>
+    </div>
+    <p class="stuck">Stuck? Think of one moment where something shifted — what did that person do just before that?</p>
+    <a id="btn2" href="#" class="email-btn" onclick="return openMail(2)">Send to Peer 2 ↗</a>
+  </div>
+
+  <hr class="divider" />
+
+  <div class="sec-label">Reflect on yourself</div>
+  <p class="hint" style="margin-bottom:10px;">Which conversation pattern showed up most for you today?</p>
+
+  <div class="trap-grid">
+    <input type="radio" name="trap" id="t-Expert" value="Expert" />
+    <label for="t-Expert"><div class="trap-indicator"></div><div><div class="trap-name">Expert</div><div class="trap-desc">I took over with my own perspective</div></div></label>
+
+    <input type="radio" name="trap" id="t-Problem" value="Problem" />
+    <label for="t-Problem"><div class="trap-indicator"></div><div><div class="trap-name">Problem</div><div class="trap-desc">I focused on what was wrong</div></div></label>
+
+    <input type="radio" name="trap" id="t-Execution" value="Execution" />
+    <label for="t-Execution"><div class="trap-indicator"></div><div><div class="trap-name">Execution</div><div class="trap-desc">I pushed for solutions before listening</div></div></label>
+
+    <input type="radio" name="trap" id="t-Silent" value="Silent" />
+    <label for="t-Silent"><div class="trap-indicator"></div><div><div class="trap-name">Silent</div><div class="trap-desc">I held back when I had something to say</div></div></label>
+  </div>
+
+  <div class="reframe">Behind every trap is a strength being overused — Expert from experience, Execution from drive, Problem from rigour, Silent from care.</div>
+
+  <div class="self-q">
+    <div class="self-q-lbl">Which of your Top 5 strengths was behind it? <span style="font-size:11px;color:#999;font-weight:400;">(select up to 5)</span></div>
+    <div class="strength-grid">
+      <input type="checkbox" id="s-Creativity" value="Creativity" /><label for="s-Creativity"><span class="str-indicator"></span>Creativity</label>
+      <input type="checkbox" id="s-Curiosity" value="Curiosity" /><label for="s-Curiosity"><span class="str-indicator"></span>Curiosity</label>
+      <input type="checkbox" id="s-Judgement" value="Judgement" /><label for="s-Judgement"><span class="str-indicator"></span>Judgement</label>
+      <input type="checkbox" id="s-LoveLearning" value="Love of Learning" /><label for="s-LoveLearning"><span class="str-indicator"></span>Love of Learning</label>
+      <input type="checkbox" id="s-Perspective" value="Perspective" /><label for="s-Perspective"><span class="str-indicator"></span>Perspective</label>
+      <input type="checkbox" id="s-Bravery" value="Bravery" /><label for="s-Bravery"><span class="str-indicator"></span>Bravery</label>
+      <input type="checkbox" id="s-Perseverance" value="Perseverance" /><label for="s-Perseverance"><span class="str-indicator"></span>Perseverance</label>
+      <input type="checkbox" id="s-Honesty" value="Honesty" /><label for="s-Honesty"><span class="str-indicator"></span>Honesty</label>
+      <input type="checkbox" id="s-Zest" value="Zest" /><label for="s-Zest"><span class="str-indicator"></span>Zest</label>
+      <input type="checkbox" id="s-Love" value="Love" /><label for="s-Love"><span class="str-indicator"></span>Love</label>
+      <input type="checkbox" id="s-Kindness" value="Kindness" /><label for="s-Kindness"><span class="str-indicator"></span>Kindness</label>
+      <input type="checkbox" id="s-SocialInt" value="Social Intelligence" /><label for="s-SocialInt"><span class="str-indicator"></span>Social Intelligence</label>
+      <input type="checkbox" id="s-Teamwork" value="Teamwork" /><label for="s-Teamwork"><span class="str-indicator"></span>Teamwork</label>
+      <input type="checkbox" id="s-Fairness" value="Fairness" /><label for="s-Fairness"><span class="str-indicator"></span>Fairness</label>
+      <input type="checkbox" id="s-Leadership" value="Leadership" /><label for="s-Leadership"><span class="str-indicator"></span>Leadership</label>
+      <input type="checkbox" id="s-Forgiveness" value="Forgiveness" /><label for="s-Forgiveness"><span class="str-indicator"></span>Forgiveness</label>
+      <input type="checkbox" id="s-Humility" value="Humility" /><label for="s-Humility"><span class="str-indicator"></span>Humility</label>
+      <input type="checkbox" id="s-Prudence" value="Prudence" /><label for="s-Prudence"><span class="str-indicator"></span>Prudence</label>
+      <input type="checkbox" id="s-SelfReg" value="Self-Regulation" /><label for="s-SelfReg"><span class="str-indicator"></span>Self-Regulation</label>
+      <input type="checkbox" id="s-Beauty" value="Appreciation of Beauty" /><label for="s-Beauty"><span class="str-indicator"></span>Appreciation of Beauty</label>
+      <input type="checkbox" id="s-Gratitude" value="Gratitude" /><label for="s-Gratitude"><span class="str-indicator"></span>Gratitude</label>
+      <input type="checkbox" id="s-Hope" value="Hope" /><label for="s-Hope"><span class="str-indicator"></span>Hope</label>
+      <input type="checkbox" id="s-Humour" value="Humour" /><label for="s-Humour"><span class="str-indicator"></span>Humour</label>
+      <input type="checkbox" id="s-Spirituality" value="Spirituality" /><label for="s-Spirituality"><span class="str-indicator"></span>Spirituality</label>
+    </div>
+    <p class="stuck">Not sure of your Top 5? <a href="https://www.viacharacter.org/character-strengths" target="_blank" style="color:#00243D;">View all 24 at VIA ↗</a></p>
+  </div>
+
+  <div class="self-q" style="margin-top:16px;">
+    <div class="self-q-lbl">How did this strength show up today — and what does it tell you?</div>
+    <textarea id="sq-reflect" placeholder="When I look at the strength I selected, I notice..."></textarea>
+  </div>
+
+  <a href="#" class="email-btn primary" onclick="return openSelf()" style="margin-top:8px;">Save reflection to myself ↗</a>
+
+  <p class="bottom-note">Leading as ONE 2.0 · Superintendent Track</p>
+
+</div>
+
+<script>
+function v(id) {
+  var el = document.getElementById(id);
+  return el ? el.value.trim() : '';
+}
+
+function getStrengths() {
+  var checked = document.querySelectorAll('.strength-grid input[type="checkbox"]:checked');
+  var names = [];
+  checked.forEach(function(cb) { names.push(cb.value); });
+  return names.length > 0 ? names.join(', ') : '—';
+}
+
+function getTrap() {
+  var sel = document.querySelector('.trap-grid input[type="radio"]:checked');
+  return sel ? sel.value : '—';
+}
+
+function buildMailto(subject, body) {
+  return 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+
+function openMail(n) {
+  var peerName = v('p' + n + 'name') || 'your colleague';
+  var date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  var subject = 'Feedback from today — Leading as ONE';
+  var body =
+    'Hi ' + peerName + ',\n\n' +
+    'Here is what I genuinely noticed about how you showed up today.\n\n' +
+    'ACTION — a specific moment I observed:\n' + (v('p' + n + 'a') || '—') + '\n\n' +
+    'IMPACT — the effect it had:\n' + (v('p' + n + 'i') || '—') + '\n\n' +
+    'DO — what I hope you keep doing:\n' + (v('p' + n + 'd') || '—') + '\n\n' +
+    '— Leading as ONE, ' + date;
+
+  var a = document.createElement('a');
+  a.href = buildMailto(subject, body);
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  return false;
+}
+
+function openSelf() {
+  var date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  var subject = 'My reflection from today — Leading as ONE';
+  var body =
+    'MY REFLECTION — Leading as ONE\n\n' +
+    'Conversation pattern that showed up: ' + getTrap() + '\n\n' +
+    'Strength behind it: ' + getStrengths() + '\n\n' +
+    'Reflection on my strengths:\n' + (v('sq-reflect') || '—') + '\n\n' +
+    '— ' + date;
+
+  var a = document.createElement('a');
+  a.href = buildMailto(subject, body);
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  return false;
+}
+
+// Limit checkboxes to 5
+document.querySelectorAll('.strength-grid input[type="checkbox"]').forEach(function(cb) {
+  cb.addEventListener('change', function() {
+    var checked = document.querySelectorAll('.strength-grid input[type="checkbox"]:checked');
+    if (checked.length > 5) { this.checked = false; }
+  });
+});
+</script>
+
+</body>
+</html>
